@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   push:
@@ -14,9 +14,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -53,14 +53,14 @@ jobs:
 
           ### Download
 
-          - **$env:ASSET** — unzip anywhere and run ``Tally.exe``. No installer or admin rights required.
+          - **$env:ASSET** â€” unzip anywhere and run ``Tally.exe``. No installer or admin rights required.
           - Prefer a per-user install with Desktop and Startup shortcuts and an entry in Installed apps? Build from source and run ``npm run install:app``.
 
           ### Highlights
 
           - Quick add, scheduling, priorities, inline editing, drag-to-reorder, and search
           - Carry-over for anything left unfinished, plus history, streaks, and a 7-day chart
-          - Three sizes — Large, Medium, and Compact — cycled by one button
+          - Three sizes â€” Large, Medium, and Compact â€” cycled by one button
           - Light and dark themes, subtle sounds, always-on-top, tray icon, and ``Ctrl+Alt+T`` quick add
           - Plain JSON storage in ``%APPDATA%\Tally``; nothing leaves your PC
 

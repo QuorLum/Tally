@@ -719,7 +719,19 @@ async function main() {
   await legacy.page.evaluate(() => window.tally.setMode('large'));
   await sleep(700);
   const legacyLarge = await windowBounds(legacy.app);
-  assert.deepEqual({ x: legacyLarge.x, y: legacyLarge.y, w: legacyLarge.width, h: legacyLarge.height }, { x: 220, y: 90, w: 396, h: 692 }, 'migrated large bounds restored');
+  const legacyWorkArea = await legacy.app.evaluate(({ screen }) => screen.getPrimaryDisplay().workArea);
+  const clampToDisplay = (value, min, max) => Math.min(Math.max(value, min), max);
+  const expectedLegacyLarge = {
+    x: clampToDisplay(220, legacyWorkArea.x, legacyWorkArea.x + legacyWorkArea.width - 396),
+    y: clampToDisplay(90, legacyWorkArea.y, legacyWorkArea.y + legacyWorkArea.height - 692),
+    w: 396,
+    h: 692,
+  };
+  assert.deepEqual(
+    { x: legacyLarge.x, y: legacyLarge.y, w: legacyLarge.width, h: legacyLarge.height },
+    expectedLegacyLarge,
+    'migrated large bounds restored (clamped to the display)',
+  );
   await legacy.app.close().catch(() => {});
   await sleep(600);
 
