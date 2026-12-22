@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+  <title>Tally</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+
+  <!-- Icon sprite (Lucide-style line icons) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.2 4.2L19 7.4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4.5M5.5 4.5h12.2l-2.7 4.4 2.7 4.4H5.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.5 15.5L20.5 20.5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.3"/><path d="M3.5 4.8V9.2H8"/><path d="M12 7.6V12l2.9 1.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17.2V22"/><path d="M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.3V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.7a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-medium" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="i-compact" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19.2 8.8a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 6.5l3 3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.3"/><path d="M3.5 4.8V9.2H8"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.2 2.8c.5 3.2 2.6 4.7 4.2 6.8 1.2 1.6 1.9 3.3 1.9 5.2A6.3 6.3 0 0 1 12 21.2a6.3 6.3 0 0 1-6.3-6.4c0-2.3 1.1-4.1 2.4-5.6.3 1.3.9 2.1 1.7 2.7-.2-3.1.6-6 2.4-9.1z"/><path d="M12 21.2a3 3 0 0 1-3-3.1c0-1.5 1-2.6 2.1-3.7 1.2 1.1 2.1 2.2 2.6 3.3.3.6.4 1 .4 1.4 0 1.3-1 2.1-2.1 2.1z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.6 4V5.5l-4.6 4H4z"/><path d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.6a8 8 0 0 1 0 10.8"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.4 6.9a8 8 0 1 0 11.2 0"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.3-2.8 7.7-7 9.8-4.2-2.1-7-5.5-7-9.8V5.8z"/><path d="M9 12l2.2 2.2L15.2 10"/></symbol>
+  </svg>
+
+  <div id="app" class="app">
+    <div class="backdrop" aria-hidden="true">
+      <span class="orb orb-ember"></span>
+      <span class="orb orb-mint"></span>
+      <span class="orb orb-violet"></span>
+      <span class="grain"></span>
+    </div>
+
+    <!-- ============================== EXPANDED ============================== -->
+    <div id="expanded" class="expanded">
+      <header class="titlebar">
+        <div class="brand" aria-label="Tally">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="markGrad" x1="1" y1="1" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffc47d"/><stop offset=".5" stop-color="#ff9560"/><stop offset="1" stop-color="#f76f5f"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="21" height="21" rx="7" fill="url(#markGrad)"/>
+            <path d="M7.2 12.4l3.2 3.2 6.5-6.9" fill="none" stroke="#fff9ee" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-word">tally</span>
+        </div>
+        <div class="window-actions">
+          <button id="btn-pin" class="icon-btn win-btn" type="button" data-tip="Keep on top" aria-label="Keep on top" aria-pressed="false">
+            <svg class="ico"><use href="#i-pin"/></svg>
+          </button>
+          <button id="btn-size" class="icon-btn win-btn" type="button" data-tip="Switch to medium view" aria-label="Switch to medium view">
+            <svg class="ico"><use href="#i-medium"/></svg>
+          </button>
+          <button id="btn-settings" class="icon-btn win-btn" type="button" data-tip="Settings" aria-label="Settings">
+            <svg class="ico"><use href="#i-sliders"/></svg>
+          </button>
+          <button id="btn-hide" class="icon-btn win-btn" type="button" data-tip="Hide to tray" aria-label="Hide to tray">
+            <svg class="ico"><use href="#i-minus"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="views">
+
+        <!-- MAIN -->
+        <section id="view-main" class="view view-main active" aria-label="Today">
+          <div class="hero">
+            <div class="hero-copy">
+              <p id="date-line" class="eyebrow">TUESDAY · 22 DECEMBER</p>
+              <h1 id="greeting" class="greeting">Good evening.</h1>
+              <p id="hero-sub" class="hero-sub"></p>
+            </div>
+            <div class="progress-wrap" id="progress-wrap" role="img" aria-label="Today's progress">
+              <svg viewBox="0 0 84 84" class="progress-ring" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGrad" x1="12" y1="12" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#ffd08a"/><stop offset=".52" stop-color="#ff9162"/><stop offset="1" stop-color="#ff6c70"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="42" cy="42" r="34"/>
+                <circle id="ring-fill" class="ring-fill" cx="42" cy="42" r="34"/>
+              </svg>
+              <div class="progress-center">
+                <span id="progress-pct">0%</span>
+                <span class="progress-label">done</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="add-form" class="add-card" autocomplete="off" novalidate>
+            <div class="add-row">
+              <span class="add-plus" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span>
+              <input id="add-input" class="add-input" type="text" maxlength="200" placeholder="Add a task for today…" aria-label="New task" spellcheck="false">
+              <button id="add-submit" class="add-submit" type="submit" aria-label="Add task" data-tip="Add task">
+                <svg class="ico"><use href="#i-arrow-up"/></svg>
+              </button>
+            </div>
+            <div class="add-options">
+              <button id="btn-priority" class="option-chip priority-chip" type="button" aria-pressed="false" data-tip="Mark this task as important">
+                <svg class="ico"><use href="#i-flag"/></svg><span>Important</span>
+              </button>
+              <div class="schedule-wrap">
+                <button id="btn-schedule" class="option-chip schedule-chip" type="button" aria-haspopup="true" aria-expanded="false" data-tip="When is this task for?">
+                  <svg class="ico"><use href="#i-calendar"/></svg><span id="schedule-label">Today</span><svg class="ico chev"><use href="#i-chevron-down"/></svg>
+                </button>
+                <div id="schedule-pop" class="popover schedule-pop" hidden>
+                  <button type="button" class="pop-item" data-schedule="today"><span>Today</span><span class="pop-check"><svg class="ico"><use href="#i-check"/></svg></span></button>
+                  <button type="button" class="pop-item" data-schedule="tomorrow"><span>Tomorrow</span><span class="pop-check"><svg class="ico"><use href="#i-check"/></svg></span></button>
+                  <button type="button" class="pop-item" data-schedule="nextweek"><span id="nextweek-label">Next Monday</span><span class="pop-check"><svg class="ico"><use href="#i-check"/></svg></span></button>
+                  <div class="pop-sep"></div>
+                  <label class="pop-date-label" for="schedule-date">Pick a date</label>
+                  <input id="schedule-date" class="pop-date" type="date" aria-label="Pick a date">
+                </div>
+              </div>
+              <span class="add-hint">press <kbd>Enter</kbd></span>
+            </div>
+          </form>
+
+          <div class="list-head">
+            <div class="list-title-wrap">
+              <h2 class="list-title">Today</h2>
+              <span id="left-pill" class="count-pill">0 left</span>
+            </div>
+            <div class="list-tools">
+              <button id="btn-search" class="icon-btn" type="button" data-tip="Search tasks  ( / )" aria-label="Search tasks">
+                <svg class="ico"><use href="#i-search"/></svg>
+              </button>
+              <button id="btn-history" class="text-btn" type="button" data-tip="Completed tasks &amp; stats" aria-label="Open history">
+                <svg class="ico"><use href="#i-history"/></svg><span>History</span><span id="history-count" class="mini-count" hidden>0</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="search-row" class="search-row" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="search-input" type="text" placeholder="Search tasks…" maxlength="100" aria-label="Search tasks" spellcheck="false">
+            <button id="search-clear" class="icon-btn" type="button" aria-label="Close search" data-tip="Close search">
+              <svg class="ico"><use href="#i-close"/></svg>
+            </button>
+          </div>
+
+          <div id="list-scroll" class="list-scroll">
+            <div id="task-list" class="task-list"></div>
+            <div id="empty-state" class="empty-state" hidden></div>
+            <div id="upcoming-wrap" class="upcoming-wrap" hidden>
+              <div class="upcoming-head">
+                <span class="section-label">Upcoming</span>
+                <span id="upcoming-count" class="mini-count">0</span>
+              </div>
+              <div id="upcoming-list" class="task-list"></div>
+            </div>
+          </div>
+
+          <footer class="main-foot">
+            <span id="save-state" class="save-state"><span class="save-dot"></span><span id="save-label">Saved</span></span>
+            <span class="foot-hint">Double-click to edit · drag to reorder</span>
+          </footer>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="view-history" class="view view-panel" aria-label="History">
+          <div class="panel-head">
+            <button class="icon-btn back-btn" type="button" data-back aria-label="Back to today" data-tip="Back">
+              <svg class="ico"><use href="#i-arrow-left"/></svg>
+            </button>
+            <div class="panel-head-copy">
+              <p class="eyebrow">COMPLETED</p>
+              <h2 class="panel-title">Your momentum</h2>
+            </div>
+            <button id="btn-clear-history" class="text-btn danger-hover" type="button">Clear</button>
+          </div>
+          <div class="panel-scroll">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">Streak</span>
+                <div class="stat-value"><svg class="ico flame-ico"><use href="#i-flame"/></svg><strong id="stat-streak">0</strong><span class="stat-unit" id="stat-streak-unit">days</span></div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">This week</span>
+                <div class="stat-value"><strong id="stat-week">0</strong><span class="stat-unit">done</span></div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">All time</span>
+                <div class="stat-value"><strong id="stat-total">0</strong><span class="stat-unit">done</span></div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-head"><span>Last 7 days</span><span id="chart-total" class="chart-total">0 completed</span></div>
+              <div id="week-chart" class="week-chart"></div>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="view-settings" class="view view-panel" aria-label="Settings">
+          <div class="panel-head">
+            <button class="icon-btn back-btn" type="button" data-back aria-label="Back to today" data-tip="Back">
+              <svg class="ico"><use href="#i-arrow-left"/></svg>
+            </button>
+            <div class="panel-head-copy">
+              <p class="eyebrow">PREFERENCES</p>
+              <h2 class="panel-title">Make it yours</h2>
+            </div>
+          </div>
+          <div class="panel-scroll">
+            <div class="settings-group">
+              <p class="group-label">Appearance</p>
+              <div class="theme-picker" role="radiogroup" aria-label="Theme">
+                <button class="theme-opt" type="button" role="radio" aria-checked="true" data-theme-set="dark">
+                  <span class="theme-swatch swatch-dark"><i></i><b></b></span>
+                  <span class="theme-name">Midnight</span>
+                </button>
+                <button class="theme-opt" type="button" role="radio" aria-checked="false" data-theme-set="light">
+                  <span class="theme-swatch swatch-light"><i></i><b></b></span>
+                  <span class="theme-name">Porcelain</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <p class="group-label">Widget</p>
+              <div class="settings-card">
+                <div class="setting-row setting-row-static">
+                  <span class="setting-ico"><svg class="ico"><use href="#i-medium"/></svg></span>
+                  <div class="setting-copy"><strong>Window size</strong><span>Large, medium, or compact bar</span></div>
+                </div>
+                <div class="size-picker" role="radiogroup" aria-label="Window size">
+                  <button class="size-opt" type="button" role="radio" data-mode-set="large" aria-checked="true">Large</button>
+                  <button class="size-opt" type="button" role="radio" data-mode-set="medium" aria-checked="false">Medium</button>
+                  <button class="size-opt" type="button" role="radio" data-mode-set="compact" aria-checked="false">Compact</button>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-ico"><svg class="ico"><use href="#i-pin"/></svg></span>
+                  <div class="setting-copy"><strong>Always on top</strong><span>Float above other windows</span></div>
+                  <button class="switch" id="set-pin" type="button" role="switch" aria-checked="false" aria-label="Always on top"><span></span></button>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-ico"><svg class="ico"><use href="#i-power"/></svg></span>
+                  <div class="setting-copy"><strong>Launch at login</strong><span>Start Tally when you sign in</span></div>
+                  <button class="switch" id="set-login" type="button" role="switch" aria-checked="false" aria-label="Launch at login"><span></span></button>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-ico"><svg class="ico"><use href="#i-volume"/></svg></span>
+                  <div class="setting-copy"><strong>Sound effects</strong><span>A soft chime when you finish a task</span></div>
+                  <button class="switch" id="set-sound" type="button" role="switch" aria-checked="true" aria-label="Sound effects"><span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <p class="group-label">Shortcuts</p>
+              <div class="settings-card shortcut-card">
+                <div class="shortcut-row">
+                  <span class="shortcut-desc">Quick add from anywhere</span>
+                  <span class="key-combo"><kbd id="shortcut-key">Ctrl</kbd><kbd>Alt</kbd><kbd>T</kbd></span>
+                </div>
+                <div class="shortcut-row"><span class="shortcut-desc">Add a task</span><span class="key-combo"><kbd>Enter</kbd></span></div>
+                <div class="shortcut-row"><span class="shortcut-desc">Edit a task</span><span class="shortcut-desc-strong">Double-click</span></div>
+                <div class="shortcut-row"><span class="shortcut-desc">Search tasks</span><span class="key-combo"><kbd>/</kbd></span></div>
+                <div class="shortcut-row"><span class="shortcut-desc">Close search or panel</span><span class="key-combo"><kbd>Esc</kbd></span></div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <p class="group-label">Your data</p>
+              <div class="data-card">
+                <div class="data-copy">
+                  <svg class="ico"><use href="#i-shield"/></svg>
+                  <p>Tasks are saved privately on this PC the moment you change anything — and unfinished tasks carry over to the next day automatically.</p>
+                </div>
+                <div class="data-actions">
+                  <button id="btn-export" class="ghost-btn" type="button"><svg class="ico"><use href="#i-download"/></svg><span>Export backup</span></button>
+                  <button id="btn-folder" class="ghost-btn" type="button"><svg class="ico"><use href="#i-folder"/></svg><span>Open data folder</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-foot">
+              <span>Tally <span id="version-label">1.0.0</span> · made for your desktop</span>
+              <button id="btn-quit" class="text-btn danger-hover" type="button"><svg class="ico"><use href="#i-power"/></svg><span>Quit</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- ============================== MEDIUM =============================== -->
+    <!-- A simpler list-only widget. The header cycles size (compact next) and adds with "+". -->
+    <div id="medium" class="medium-view" hidden>
+      <header class="m-head">
+        <div class="m-brand" aria-label="Tally">
+          <svg class="m-brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="markGradMedium" x1="1" y1="1" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffc47d"/><stop offset=".5" stop-color="#ff9560"/><stop offset="1" stop-color="#f76f5f"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="21" height="21" rx="7" fill="url(#markGradMedium)"/>
+            <path d="M7.2 12.4l3.2 3.2 6.5-6.9" fill="none" stroke="#fff9ee" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="m-brand-word">tally</span>
+        </div>
+        <div class="m-actions">
+          <button id="m-size-btn" class="m-size-btn" type="button" data-tip="Switch to compact mode" aria-label="Switch to compact mode">
+            <svg class="ico"><use href="#i-compact"/></svg>
+          </button>
+          <button id="m-add-btn" class="m-add-btn" type="button" data-tip="Add a task" aria-label="Add a task" aria-expanded="false" aria-controls="m-add-form">
+            <svg class="ico"><use href="#i-plus"/></svg>
+          </button>
+        </div>
+      </header>
+      <form id="m-add-form" class="m-add-form" autocomplete="off" novalidate hidden>
+        <input id="m-add-input" class="m-add-input" type="text" maxlength="200" placeholder="Add a task…" aria-label="New task" spellcheck="false">
+        <button id="m-add-submit" class="m-add-submit" type="submit" aria-label="Save task">
+          <svg class="ico"><use href="#i-arrow-up"/></svg>
+        </button>
+      </form>
+      <div id="m-scroll" class="m-scroll">
+        <div id="m-list" class="m-list"></div>
+      </div>
+    </div>
+
+    <!-- ============================== COMPACT ============================== -->
+    <div id="compact" class="compact-view" hidden title="Click to expand Tally">
+      <div class="compact-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="markGradCompact" x1="1" y1="1" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffc47d"/><stop offset=".5" stop-color="#ff9560"/><stop offset="1" stop-color="#f76f5f"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="21" height="21" rx="7" fill="url(#markGradCompact)"/>
+          <path d="M7.2 12.4l3.2 3.2 6.5-6.9" fill="none" stroke="#fff9ee" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="compact-copy">
+        <div class="compact-line">
+          <strong id="compact-left">Nothing planned</strong>
+          <span class="compact-sep">·</span>
+          <span id="compact-progress">0 of 0 done</span>
+        </div>
+        <div class="compact-bar"><span id="compact-bar-fill"></span></div>
+        <div id="compact-next" class="compact-next">Tap + to add your first task</div>
+      </div>
+      <button id="compact-add" class="icon-btn compact-btn" type="button" data-tip="Quick add" aria-label="Quick add">
+        <svg class="ico"><use href="#i-plus"/></svg>
+      </button>
+      <button id="compact-expand" class="icon-btn compact-btn accent-soft" type="button" data-tip="Back to large view" aria-label="Back to large view">
+        <svg class="ico"><use href="#i-expand"/></svg>
+      </button>
+    </div>
+
+    <!-- Shared toast (works over both the full widget and the medium list) -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <span id="toast-icon" class="toast-icon"><svg class="ico"><use href="#i-check"/></svg></span>
+      <span id="toast-text" class="toast-text"></span>
+      <button id="toast-action" class="toast-action" type="button" hidden>Undo</button>
+    </div>
+
+    <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

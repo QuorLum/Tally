@@ -1,0 +1,24 @@
+﻿# Dependencies
+node_modules/
+
+# Packaged builds and release archives
+dist/
+*.zip
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test screenshots
+tally-shots/
+
+# Local environment and editor settings
+.env
+.env.*
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

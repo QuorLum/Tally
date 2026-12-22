@@ -1,0 +1,44 @@
+{
+  "name": "tally-widget",
+  "productName": "Tally",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A polished daily-task widget for the Windows desktop — quick add, carry-over, history, and three sizes.",
+  "author": "QuorLum (https://github.com/QuorLum)",
+  "license": "MIT",
+  "homepage": "https://github.com/QuorLum/Tally#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuorLum/Tally.git"
+  },
+  "bugs": {
+    "url": "https://github.com/QuorLum/Tally/issues"
+  },
+  "keywords": [
+    "electron",
+    "windows",
+    "desktop-widget",
+    "task-manager",
+    "todo",
+    "productivity"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer/app.js && node --check scripts/build.js && node --check tests/e2e.js && node --check tests/visual.js && node --check tests/packaged.js",
+    "test": "node tests/e2e.js",
+    "test:visual": "node tests/visual.js",
+    "test:packaged": "node tests/packaged.js",
+    "package": "node scripts/build.js",
+    "install:app": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1",
+    "uninstall:app": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/uninstall.ps1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "playwright-core": "^1.66.1"
+  }
+}
